@@ -71,6 +71,22 @@ $$R_{\text{parallel}} = \frac{R_2 \cdot R_{\text{pot}}}{R_2 + R_{\text{pot}}}$$
 
 ---
 
+## Firmware & Code Breakdown (`vault_alarm_simulator.ino`)
+
+The firmware is written in C++ using the Arduino framework for ESP32 and relies on the following core libraries and logic:
+
+### Libraries Used
+* **`WiFi.h` & `WiFiClient.h`:** Built-in ESP32 libraries handling the 2.4 GHz wireless network connection.
+* **`BlynkSimpleEsp32.h`:** Official Blynk IoT library by Volodymyr Shymanskyy, used to communicate with Blynk Cloud and trigger critical mobile push alerts.
+
+### How the Detection Logic Works
+1. **ADC1 Pin Selection (`GPIO 35`):** ESP32's `ADC2` channels cannot be used while Wi-Fi is active. Therefore, `GPIO 35` (`ADC1_CHANNEL_7`) is used to read the voltage divider node reliably at 12-bit resolution (`0–4095`).
+2. **Tolerance Window (`1800–2300`):** At rest (`~1.65 V`), the ADC reads approximately `2048`. The firmware monitors `analogRead(35)` every `50 ms`. Any deviation below `1800` (short circuit or uncalibrated parallel bypass) or above `2300` (open circuit / cut sensor wire) immediately triggers an intrusion state.
+3. **Alert Latching & Auto-Resolve (`logEvent` / `resolveEvent`):**
+   * When tampered, `Blynk.logEvent("value_alarm", ...)` sends a single push notification and sets `alarmTriggered = true` to prevent notification flooding.
+   * Once the loop resistance returns to the normal armed range (`1950–2150`) for 2 seconds, `Blynk.resolveEvent("value_alarm")` automatically clears the active alert state in Blynk Cloud and re-arms the system.
+
+
 ## Modern Security Countermeasures
 
 Modern commercial alarm panels prevent analog potentiometer bypasses using:
