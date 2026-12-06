@@ -67,6 +67,8 @@ $$R_{\text{parallel}} = \frac{R_2 \cdot R_{\text{pot}}}{R_2 + R_{\text{pot}}}$$
 4. Open `vault_alarm_simulator.ino`, insert your `BLYNK_TEMPLATE_ID`, `BLYNK_AUTH_TOKEN`, and 2.4 GHz Wi-Fi credentials, and upload to your ESP32.
 ![Blynk Event Configuration](blynk_event_setup.png)
 
+![Blynk Mobile Alert Log](blynk_mobile_alert.png)
+
 ---
 
 ## Modern Security Countermeasures
