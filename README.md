@@ -1,4 +1,3 @@
-# esp32-1972-vault-alarm-simulator
 
 # 1972 Bank Vault EOL Alarm Bypass Simulator (ESP32 + Blynk IoT)
 
