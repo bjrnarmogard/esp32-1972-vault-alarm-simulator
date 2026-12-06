@@ -60,10 +60,13 @@ $$R_{\text{parallel}} = \frac{R_2 \cdot R_{\text{pot}}}{R_2 + R_{\text{pot}}}$$
 
 ## Software & Blynk IoT Setup
 
+![Blynk Event Configuration](blynk_event_setup.png)
+
 1. Create a free account at [Blynk.Cloud](https://blynk.cloud) and create a new **ESP32** template.
 2. Under **Events & Notifications**, create a Critical Event with Event Code **`value_alarm`** and enable push notifications to the device owner.
 3. Install the **`Blynk`** library in the Arduino IDE.
 4. Open `vault_alarm_simulator.ino`, insert your `BLYNK_TEMPLATE_ID`, `BLYNK_AUTH_TOKEN`, and 2.4 GHz Wi-Fi credentials, and upload to your ESP32.
+![Blynk Event Configuration](blynk_event_setup.png)
 
 ---
 
