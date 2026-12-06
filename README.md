@@ -60,7 +60,6 @@ $$R_{\text{parallel}} = \frac{R_2 \cdot R_{\text{pot}}}{R_2 + R_{\text{pot}}}$$
 
 ## Software & Blynk IoT Setup
 
-![Blynk Event Configuration](blynk_event_setup.png)
 
 1. Create a free account at [Blynk.Cloud](https://blynk.cloud) and create a new **ESP32** template.
 2. Under **Events & Notifications**, create a Critical Event with Event Code **`value_alarm`** and enable push notifications to the device owner.
