@@ -74,6 +74,12 @@ $$R_{\text{parallel}} = \frac{R_2 \cdot R_{\text{pot}}}{R_2 + R_{\text{pot}}}$$
 ## Firmware & Code Breakdown (`vault_alarm_simulator.ino`)
 
 The firmware is written in C++ using the Arduino framework for ESP32 and relies on the following core libraries and logic:
+2. **Non-Blocking `BlynkTimer` Execution:** Instead of using `delay()` or `millis()` inside `loop()`, a `BlynkTimer` interval executes `checkAlarmLoop()` every `50 ms`, keeping `Blynk.run()` completely responsive.
+3. **Alert Latching & Auto-Resolve (`logEvent` / `resolveEvent`):**
+   * When tampered, `Blynk.logEvent("value_alarm", ...)` sends a single push notification and sets `alarmTriggered = true` to prevent notification flooding.
+   * Once the loop resistance returns to the normal armed range (`1850–2200`) for 40 consecutive `50 ms` ticks (2 seconds), `Blynk.resolveEvent("value_alarm")` automatically clears the active alert state in Blynk Cloud and re-arms the system.
+
+
 
 ### Libraries Used
 * **`WiFi.h` & `WiFiClient.h`:** Built-in ESP32 libraries handling the 2.4 GHz wireless network connection.
